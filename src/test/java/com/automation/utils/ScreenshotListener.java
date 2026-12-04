@@ -11,6 +11,7 @@ import com.automation.base.BaseTest;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriverException;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
@@ -68,7 +69,7 @@ public class ScreenshotListener implements ITestListener {
                     ((TakesScreenshot) test.getDriver()).getScreenshotAs(OutputType.FILE),
                     destination.toFile()
             );
-        } catch (IOException exception) {
+        } catch (IOException | WebDriverException exception) {
             // Never rethrow — screenshot capture is best-effort and must not hide the
             // actual test failure that we are trying to investigate.
             System.err.println("Unable to save failure screenshot: " + exception.getMessage());

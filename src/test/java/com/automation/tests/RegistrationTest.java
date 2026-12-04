@@ -26,7 +26,6 @@ import org.testng.annotations.Test;
  * </ul>
  */
 public class RegistrationTest extends BaseTest {
-
     /**
      * Happy-path scenario:
      * submit the registration form with valid inputs and confirm that the user is
